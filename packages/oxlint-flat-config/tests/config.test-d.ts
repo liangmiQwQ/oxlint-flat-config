@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/no-meaningless-void-operator -- void marks type-only expressions checked by @ts-expect-error */
 import { it } from 'vite-plus/test'
 
 import { category, defineConfig, globalIgnores, includeIgnoreFile } from '../src/index.ts'

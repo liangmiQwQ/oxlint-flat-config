@@ -7,10 +7,10 @@ catalog:
   '@typescript/native-preview': 7.0.0-dev.20260707.2
   get-oxlint-rules: ^0.3.1
   glob-distribute: ^0.1.0
-  oxlint: 1.94.0
-  'typescript': ^7.0.2
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vite-plus: 1.8.0
+  oxlint: 1.99.0
+  'typescript': ^7.1.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
 
 overrides:
   'vite@*': 'catalog:'
