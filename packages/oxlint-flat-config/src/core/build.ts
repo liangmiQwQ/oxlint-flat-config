@@ -67,8 +67,8 @@ function addOverrides(config: OxlintConfig, item: ConfigItem): OxlintConfig {
 }
 
 function toRootFields(item: ConfigItem): RootFields {
-  // A config without `files` applies to every file in its `basePath`, which is every file when `basePath` is unset.
-  if (!('files' in item) && item.basePath === undefined) {
+  const isScoped = [item.files, item.basePath, item.ignores].some(field => field !== undefined)
+  if (!isScoped) {
     const { settings, options } = item
     return { settings, options }
   }
@@ -76,7 +76,7 @@ function toRootFields(item: ConfigItem): RootFields {
   const rootOnlyKey = Object.keys(item).find(key => ROOT_ONLY_KEYS.has(key))
   if (rootOnlyKey) {
     throw new TypeError(
-      `'${rootOnlyKey}' is not allowed in "${item.name ?? 'unnamed config'}" with 'files' or 'basePath', Oxlint only reads it in the root config.`
+      `'${rootOnlyKey}' is not allowed in "${item.name ?? 'unnamed config'}" with 'files', 'basePath' or 'ignores', Oxlint only reads it in the root config.`
     )
   }
   return {}

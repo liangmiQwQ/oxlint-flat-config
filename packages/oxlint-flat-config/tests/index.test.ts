@@ -73,7 +73,14 @@ it('rejects root-only fields in a scoped config', () => {
   expect(() =>
     // @ts-expect-error -- root-only fields cannot be scoped
     defineConfig({ name: 'scoped', files: ['src/**'], settings: {} })
-  ).toThrow(`'settings' is not allowed in "scoped" with 'files' or 'basePath'`)
+  ).toThrow(`'settings' is not allowed in "scoped" with 'files', 'basePath' or 'ignores'`)
+})
+
+it('rejects root-only fields in a config with `ignores` but no `files`', () => {
+  expect(() =>
+    // @ts-expect-error -- ignores cannot limit root-only settings
+    defineConfig({ name: 'partial', ignores: ['legacy/**'], settings: {} })
+  ).toThrow(`'settings' is not allowed in "partial"`)
 })
 
 it('rejects the removed `categories` field', () => {

@@ -4,7 +4,7 @@
 
 ## Root-Only Fields
 
-Oxlint only reads `settings` and `options` in the root config. A config object with `files` or `basePath` can't set them. In ESLint, `settings` and `languageOptions` can be scoped to files.
+Oxlint only reads `settings` and `options` in the root config. A config object with `files`, `basePath` or `ignores` can't set them. In ESLint, `settings` and `languageOptions` can be scoped to files.
 
 ## Negated `ignores`
 
