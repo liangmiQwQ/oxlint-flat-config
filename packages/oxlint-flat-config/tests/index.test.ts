@@ -51,6 +51,24 @@ it('merges root-only fields of unscoped configs, a later one winning key by key'
   })
 })
 
+it('merges nested `settings` and replaces arrays in them', () => {
+  const config = defineConfig(
+    { settings: { react: { version: '18', linkComponents: ['Link'] } } },
+    { settings: { react: { linkComponents: ['NavLink'] } } }
+  )
+
+  expect(config.settings).toEqual({ react: { version: '18', linkComponents: ['NavLink'] } })
+})
+
+it('preserves existing options when the new value is undefined but accepts false', () => {
+  const config = defineConfig(
+    { options: { typeAware: true, denyWarnings: true } },
+    { options: { typeAware: undefined, denyWarnings: false } }
+  )
+
+  expect(config.options).toEqual({ typeAware: true, denyWarnings: false })
+})
+
 it('rejects root-only fields in a scoped config', () => {
   expect(() =>
     // @ts-expect-error -- root-only fields cannot be scoped
