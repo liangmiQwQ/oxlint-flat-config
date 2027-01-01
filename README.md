@@ -32,7 +32,7 @@ export default defineConfig(
 )
 ```
 
-Config objects apply in order, so a later object overrides an earlier one, just like ESLint. Nested arrays are flattened and falsy values are skipped, so you can spread presets and write `condition && config`.
+Config objects apply in order, so a later object overrides an earlier one, like in ESLint. A few details [work differently](./docs/differences-from-eslint.md). Nested arrays are flattened and falsy values are skipped, so you can spread presets and write `condition && config`.
 
 No rules are on until you configure them. Use `recommended` or `all` to start.
 
