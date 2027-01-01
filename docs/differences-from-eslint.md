@@ -72,4 +72,4 @@ Oxlint already skips files listed in `.gitignore`, so unlike ESLint you don't ne
 
 ## Fields Not Supported
 
-Only the fields listed in [Config objects](./config-objects.md#fields) are supported. ESLint fields such as `languageOptions`, `linterOptions`, `processor` and `language` have no Oxlint counterpart.
+Only the fields listed in [Config objects](./config-objects.md#fields) are supported. ESLint fields such as `languageOptions`, `linterOptions`, `processor` and `language` have no Oxlint counterpart, and `defineConfig` throws if one is set.

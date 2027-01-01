@@ -3,7 +3,7 @@ import type { OxlintConfig, OxlintOverride } from 'oxlint'
 import type { ExpandedConfigItem } from './extends.ts'
 import { isGlobalIgnores } from './global-ignores.ts'
 import { toIgnorePatterns, toOverridePaths } from './paths.ts'
-import type { GlobalIgnoresItem } from './types.ts'
+import type { ConfigFields, GlobalIgnoresItem } from './types.ts'
 
 type ConfigItem = Exclude<ExpandedConfigItem, GlobalIgnoresItem>
 type RootFields = Pick<OxlintConfig, 'settings' | 'options'>
@@ -12,6 +12,20 @@ export type Plugins = NonNullable<OxlintConfig['plugins']>
 
 // Oxlint only reads these fields in the root config, not in `overrides`.
 const ROOT_ONLY_KEYS = new Set(['settings', 'options'])
+
+const CONFIG_KEYS = new Set<string>([
+  'name',
+  'files',
+  'ignores',
+  'basePath',
+  'extends',
+  'settings',
+  'options',
+  'jsPlugins',
+  'rules',
+  'env',
+  'globals'
+] satisfies (keyof ConfigFields)[])
 
 /** Builds an Oxlint config from flat config items, following their order. */
 export function buildOxlintConfig(items: ExpandedConfigItem[], plugins: Plugins): OxlintConfig {
@@ -35,14 +49,28 @@ function addItem(config: OxlintConfig, item: ExpandedConfigItem): OxlintConfig {
     }
   }
 
+  assertValidItem(item)
+  return addOverrides(mergeIntoRoot(config, item), item)
+}
+
+// Same as ESLint, mistakes that would silently drop rules throw instead.
+function assertValidItem(item: ConfigItem): void {
+  const name = item.name ?? 'unnamed config'
+
   // Oxlint applies `categories` before every rule, which would break the array order, so `category()` expands them into rules instead.
   if ('categories' in item) {
-    throw new TypeError(
-      `'categories' is not allowed in "${item.name ?? 'unnamed config'}", use category() instead.`
-    )
+    throw new TypeError(`'categories' is not allowed in "${name}", use category() instead.`)
   }
 
-  return addOverrides(mergeIntoRoot(config, item), item)
+  // `plugins` is ignored instead, because every built-in plugin is already enabled.
+  const unknownKey = Object.keys(item).find(key => key !== 'plugins' && !CONFIG_KEYS.has(key))
+  if (unknownKey) {
+    throw new TypeError(`Unknown field '${unknownKey}' in "${name}".`)
+  }
+
+  if (item.files?.length === 0) {
+    throw new TypeError(`'files' in "${name}" must contain at least one pattern.`)
+  }
 }
 
 function mergeIntoRoot(config: OxlintConfig, item: ConfigItem): OxlintConfig {

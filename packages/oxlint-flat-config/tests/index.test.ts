@@ -90,6 +90,23 @@ it('rejects the removed `categories` field', () => {
   ).toThrow(`'categories' is not allowed in "base", use category() instead.`)
 })
 
+it('rejects unknown fields, also in extended configs', () => {
+  expect(() =>
+    // @ts-expect-error -- a typo of `rules`
+    defineConfig({ name: 'base', rule: { 'no-console': 'error' } })
+  ).toThrow(`Unknown field 'rule' in "base".`)
+  expect(() =>
+    // @ts-expect-error -- ESLint's `languageOptions` has no Oxlint counterpart
+    defineConfig({ name: 'base', extends: [{ name: 'preset', languageOptions: {} }] })
+  ).toThrow(`Unknown field 'languageOptions' in "base > preset".`)
+})
+
+it('rejects empty `files`', () => {
+  expect(() => defineConfig({ name: 'base', files: [], rules: { 'no-console': 'error' } })).toThrow(
+    `'files' in "base" must contain at least one pattern.`
+  )
+})
+
 it('turns global ignores into root-anchored `ignorePatterns`', () => {
   expect(
     defineConfig(

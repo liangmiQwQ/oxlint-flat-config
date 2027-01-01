@@ -32,7 +32,9 @@ When several global configs set `settings` or `options`, `defineConfig` merges n
 
 There is no `categories` field, and `defineConfig` throws if one is set. Use [`category()`](./api.md#category) instead.
 
-There is no `plugins` field either. All of Oxlint's built-in plugins are enabled.
+There is no `plugins` field either. All of Oxlint's built-in plugins are enabled, so `plugins` is ignored if one is set.
+
+`defineConfig` throws on any other unknown field, and on an empty `files` array.
 
 ## Example
 
