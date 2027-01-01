@@ -80,7 +80,7 @@ composer(preset).overrideRules({ 'no-console': 'warn' })
 
 Removes the rules from every object that sets them.
 
-Both `overrideRules` and `removeRules` compare rule names as written, so `no-console` doesn't match `eslint/no-console`. [`category()`](./api.md#category) always writes the plugin prefix.
+In both `overrideRules` and `removeRules`, `no-console` and `eslint/no-console` are the same rule. Names of other plugins' rules are compared as written, so `no-default-export` doesn't match `import/no-default-export`. [`category()`](./api.md#category) always writes the plugin prefix.
 
 ## Vite+
 
