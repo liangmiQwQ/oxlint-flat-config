@@ -38,10 +38,25 @@ No rules are on until you configure them. Use `recommended` or `all` to start.
 
 To change part of a shared preset without copying it, see [`@oxlint-flat-config/composer`](https://github.com/liangmiQwQ/oxlint-flat-config/tree/main/packages/composer).
 
+### Using with Vite+
+
+With [Vite+](https://viteplus.dev), write the `lint` block of `vite.config.ts` as a flat config array instead. You don't need to install `oxlint`:
+
+```ts
+import { defineConfig, recommended } from 'oxlint-flat-config/vite-plus'
+
+export default defineConfig({
+  lint: [recommended, { rules: { 'no-console': 'warn' } }]
+})
+```
+
+See [Using with Vite+](https://github.com/liangmiQwQ/oxlint-flat-config/blob/main/docs/vite-plus.md) for details.
+
 ## Documentation
 
 - [Config objects](https://github.com/liangmiQwQ/oxlint-flat-config/blob/main/docs/config-objects.md): how each kind of config object turns into Oxlint config.
 - [API](https://github.com/liangmiQwQ/oxlint-flat-config/blob/main/docs/api.md): `defineConfig`, `globalIgnores`, `includeIgnoreFile`, `category`, `recommended` and `all`.
+- [Using with Vite+](https://github.com/liangmiQwQ/oxlint-flat-config/blob/main/docs/vite-plus.md): writing the `lint` block of `vite.config.ts` as flat config.
 - [Differences from ESLint](https://github.com/liangmiQwQ/oxlint-flat-config/blob/main/docs/differences-from-eslint.md): what works differently because of Oxlint's config format.
 
 ## License

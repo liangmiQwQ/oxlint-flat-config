@@ -33,6 +33,19 @@ export default await composer(preset)
 
 See [Composer](https://github.com/liangmiQwQ/oxlint-flat-config/blob/main/docs/composer.md) for every method.
 
+### Using with Vite+
+
+With [Vite+](https://viteplus.dev), import `composer` from `@oxlint-flat-config/composer/vite-plus` instead. It takes a whole Vite+ config and runs every step on its `lint` block:
+
+```ts
+import { composer } from '@oxlint-flat-config/composer/vite-plus'
+import preset from 'some-preset'
+
+export default await composer({ fmt: { semi: false }, lint: preset })
+  .override('preset/typescript', { rules: { 'typescript/no-explicit-any': 'off' } })
+  .remove('preset/stylistic')
+```
+
 ## Credits
 
 This package is basically an Oxlint version of [eslint-flat-config-utils](https://github.com/antfu/eslint-flat-config-utils) by [Anthony Fu](https://github.com/antfu).
