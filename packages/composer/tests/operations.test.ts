@@ -62,14 +62,14 @@ it('removeRules removes the rules from every config', async () => {
   ])
 })
 
-it('matches ESLint rules with or without the `eslint/` prefix', async () => {
+it('matches rule names exactly when overriding and removing rules', async () => {
   const config = await composer({
-    rules: { 'eslint/no-console': 'error', 'no-alert': 'error', 'eslint/no-debugger': 'error' }
+    rules: { 'no-console': 'error', 'eslint/no-console': 'error', 'no-alert': 'error' }
   })
     .overrideRules({ 'no-console': 'warn', 'eslint/no-alert': 'warn' })
-    .removeRules('no-debugger')
+    .removeRules('eslint/no-console')
 
-  expect(config.overrides?.[0].rules).toEqual({ 'eslint/no-console': 'warn', 'no-alert': 'warn' })
+  expect(config.overrides?.[0].rules).toEqual({ 'no-console': 'warn', 'no-alert': 'error' })
 })
 
 it('rejects when the named config does not exist', async () => {

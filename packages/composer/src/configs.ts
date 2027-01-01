@@ -28,11 +28,6 @@ export function mapRules(
   return configs.map(config => (config.rules ? { ...config, rules: update(config.rules) } : config))
 }
 
-/** Drops the `eslint/` prefix, since Oxlint treats `no-console` and `eslint/no-console` as the same rule. */
-export function normalizeRuleName(name: string): string {
-  return name.replace(/^eslint\//u, '')
-}
-
 function flattenInputs(inputs: ConfigInput[]): FlatConfigItem[] {
   return inputs.flatMap(input => {
     if (Array.isArray(input)) {
