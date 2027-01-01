@@ -28,7 +28,7 @@ Oxlint applies every override after the root config. That is why rules from a gl
 
 Oxlint only reads `settings` and `options` in the root config, so a scoped config can't use them. TypeScript reports this, and `defineConfig` throws if it slips through.
 
-When several global configs set `settings` or `options`, they are merged key by key and the later one wins.
+When several global configs set `settings` or `options`, they are merged key by key and the later one wins. Nested objects in `settings` are merged the same way, and arrays are replaced.
 
 There is no `categories` field, and `defineConfig` throws if one is set. Use [`category()`](./api.md#category) instead.
 

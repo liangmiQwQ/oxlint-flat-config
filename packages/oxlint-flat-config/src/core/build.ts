@@ -45,12 +45,12 @@ function addItem(config: OxlintConfig, item: ExpandedConfigItem): OxlintConfig {
   return addOverrides(mergeIntoRoot(config, item), item)
 }
 
-// Same as ESLint, a later item wins key by key.
+// Same as ESLint, a later item wins key by key, and `settings` are also merged inside each key.
 function mergeIntoRoot(config: OxlintConfig, item: ConfigItem): OxlintConfig {
   const { settings, options } = toRootFields(item)
   return withoutUndefined({
     ...config,
-    settings: mergeRecords(config.settings, settings),
+    settings: mergeDeep(config.settings, settings) as OxlintConfig['settings'],
     options: mergeRecords(config.options, options)
   })
 }
@@ -90,6 +90,26 @@ function toOverrideFields(item: ConfigItem): OverrideFields {
 
 function mergeRecords<T extends object>(base: T | undefined, next: T | undefined): T | undefined {
   return base && next ? { ...base, ...next } : (next ?? base)
+}
+
+// Same as ESLint, only plain objects are merged, so a later array replaces an earlier one.
+function mergeDeep(base: unknown, next: unknown): unknown {
+  if (next === undefined) {
+    return base
+  }
+  if (!isRecord(base) || !isRecord(next)) {
+    return next
+  }
+
+  const merged = { ...base }
+  for (const [key, value] of Object.entries(next)) {
+    merged[key] = mergeDeep(base[key], value)
+  }
+  return merged
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function withoutUndefined<T extends object>(object: T): T {
