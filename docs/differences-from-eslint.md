@@ -6,6 +6,20 @@
 
 Oxlint only reads `settings` and `options` in the root config. A config object with `files`, `basePath` or `ignores` can't set them. In ESLint, `settings` and `languageOptions` can be scoped to files.
 
+## Changing Only the Severity
+
+In ESLint, a later object that only sets a rule's severity keeps the options set earlier. In Oxlint, it resets them:
+
+```ts
+export default defineConfig(
+  { rules: { 'no-console': ['error', { allow: ['log'] }] } },
+  // ESLint still allows `console.log` here, Oxlint reports it.
+  { rules: { 'no-console': 'warn' } }
+)
+```
+
+Repeat the options when you change the severity.
+
 ## Negated `ignores`
 
 In ESLint, a pattern starting with `!` in `ignores` adds back files that an earlier pattern excluded. Oxlint's overrides have no way to express this, so a negated pattern in the `ignores` of a scoped config throws.
@@ -43,6 +57,14 @@ An extended config can't have its own `extends` or `basePath`. It always uses th
 ## Categories
 
 Oxlint's `categories` field is not part of ESLint, and Oxlint applies it before every rule, wherever it is set. Config objects don't accept it. Use [`category()`](./api.md#category) instead, which follows the array order like other config objects.
+
+## Command Line Flags
+
+ESLint's `--rule` flag overrides the config file. Oxlint's `-A`, `-W` and `-D` flags only change rules in the root config, and `defineConfig` puts every rule in `overrides`, which apply later. So `oxlint -A no-console` can't turn off a rule that your config turns on. Change the config instead.
+
+## `node_modules`
+
+ESLint ignores `node_modules` by default. Oxlint only skips it when `.gitignore` lists it. In a project without that, ignore it yourself with `globalIgnores(['**/node_modules'])`.
 
 ## Ignore Files
 
