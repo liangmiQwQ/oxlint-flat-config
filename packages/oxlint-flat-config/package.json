@@ -61,5 +61,8 @@
     "vite-plus": {
       "optional": true
     }
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }
